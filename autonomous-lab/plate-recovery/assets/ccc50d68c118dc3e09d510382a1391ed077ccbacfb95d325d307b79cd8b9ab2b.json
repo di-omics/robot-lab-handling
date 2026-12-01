@@ -1,0 +1,2055 @@
+{
+  "compiled_scene_sha256": "5b149b0d9057d83a32624abac142560737bf6a95467dea587238cf37bfe218a3",
+  "source_sweep_summary_sha256": "33659180383633ff079d1f5e9bfd52f73b5322497ebf524ceff1d95476de8bf0",
+  "source_contact_audit_sha256": "ff18448e161fbc4c28d185f65b5bfeaa18d73cfd9b1ccf970231d54ef4e4b51e",
+  "checkpoint_sha256": {
+    "bc": "9d10b55f7634421e9080883309cf75723e22206d6af39cd16fcd4bd806519a76",
+    "dagger": "efc5b80515e74f95beabd3bb88377b66f2861e34665548ab8bcf4c4e982894ad"
+  },
+  "featured_reader_miss_and_blackout": {
+    "dagger": {
+      "accepted": true,
+      "moves": 1,
+      "measured_offsets_mm": [
+        12.142043137712454,
+        0.6032014192263722
+      ],
+      "dry_receipts": 10,
+      "rail_peak_tilt_deg": 0.24084062925885463,
+      "peak_tilt_deg": 3.8695185300344113,
+      "episode_peak_tilt_phase": "reader_lower",
+      "rail_samples": 461,
+      "all_rail_samples_opposed": true
+    },
+    "bc": {
+      "accepted": true,
+      "moves": 2,
+      "measured_offsets_mm": [
+        12.142043137712454,
+        7.018856854385627,
+        0.8530452145088191
+      ],
+      "dry_receipts": 10,
+      "rail_peak_tilt_deg": 0.24084062925885463,
+      "peak_tilt_deg": 3.8695185300344113,
+      "episode_peak_tilt_phase": "reader_lower",
+      "rail_samples": 461,
+      "all_rail_samples_opposed": true
+    },
+    "dagger-blackout": {
+      "accepted": false,
+      "moves": 0,
+      "measured_offsets_mm": [
+        null
+      ],
+      "dry_receipts": 8,
+      "rail_peak_tilt_deg": 0.24084062925885463,
+      "peak_tilt_deg": 3.8695185300344113,
+      "episode_peak_tilt_phase": "reader_lower",
+      "rail_samples": 461,
+      "all_rail_samples_opposed": true
+    },
+    "bc-blackout": {
+      "accepted": false,
+      "moves": 0,
+      "measured_offsets_mm": [
+        null
+      ],
+      "dry_receipts": 8,
+      "rail_peak_tilt_deg": 0.24084062925885463,
+      "peak_tilt_deg": 3.8695185300344113,
+      "episode_peak_tilt_phase": "reader_lower",
+      "rail_samples": 461,
+      "all_rail_samples_opposed": true
+    }
+  },
+  "matched_pairs": 7,
+  "same_initial_physics_and_camera": true,
+  "threshold_mm": 0.5,
+  "sample_hz": 500,
+  "design": "One deterministic cold start per policy and placement. Six XY offsets plus a centered control. Only the first reader placement target changes, in world XY before native IK. Both models receive the live RGB detector's offsets. The lower-level motion reference retains its simulator-assisted landing geometry.",
+  "acceptance": "Whole work order releases the same plate at all four instruments, independently registers it, closes the drawer and emits the reader result with no arm/fixture impacts. Each policy gets at most three XY corrections. A hold or incomplete receipt is a failure.",
+  "contact_method": "Replay every saved motor command from reset, then measure signed collision distance at each native 2 ms step from the first reader approach through the terminal state or stop. Preserve expected robot/fixture collisions in failed records. Sum no forces into this metric.",
+  "counts": {
+    "bc": {
+      "trials": 7,
+      "accepted": 5,
+      "failed": 2,
+      "outcomes": {
+        "arm_fixture_contact": 1,
+        "policy_hold": 1,
+        "reader_read_complete": 5
+      },
+      "total_corrections": 5,
+      "center_control_accepted": true,
+      "accepted_with_contact_bound": 2,
+      "contact_within_bound": 2
+    },
+    "dagger": {
+      "trials": 7,
+      "accepted": 6,
+      "failed": 1,
+      "outcomes": {
+        "policy_hold": 1,
+        "reader_read_complete": 6
+      },
+      "total_corrections": 5,
+      "center_control_accepted": true,
+      "accepted_with_contact_bound": 2,
+      "contact_within_bound": 2
+    }
+  },
+  "independent_controls": {
+    "scene_matches_saved_scene": true,
+    "reruns_with_identical_trace": "14 of 14",
+    "reruns_with_identical_500hz_peak": "14 of 14",
+    "bound_mm": 0.5,
+    "counts": {
+      "bc": {
+        "read": 5,
+        "read_within_bound": 2,
+        "moves": 5
+      },
+      "dagger": {
+        "read": 6,
+        "read_within_bound": 2,
+        "moves": 5
+      },
+      "offline": {
+        "read": 6,
+        "read_within_bound": 2,
+        "moves": 5
+      },
+      "rule": {
+        "read": 6,
+        "read_within_bound": 2,
+        "moves": 5
+      }
+    },
+    "rows": [
+      {
+        "arm": "bc",
+        "case": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 0,
+        "measured_mm": [
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 0.12085317915451704,
+        "read_within_bound": true,
+        "first_image": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "x-minus",
+        "offset": [
+          -7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          7.018856854385627,
+          0.8530452145088191
+        ],
+        "peak_mm": 0.24580430326858588,
+        "read_within_bound": true,
+        "first_image": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "x-plus",
+        "offset": [
+          7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          1.9074670875226096,
+          0.2697565824954782
+        ],
+        "peak_mm": 5.962764476786348,
+        "read_within_bound": false,
+        "first_image": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "y-minus",
+        "offset": [
+          0,
+          -7
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          2.575827168286094,
+          0.2697565824954782
+        ],
+        "peak_mm": 5.2401400551101815,
+        "read_within_bound": false,
+        "first_image": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "y-plus",
+        "offset": [
+          0,
+          7
+        ],
+        "outcome": "held:Incomplete or unexpected plate outline",
+        "accepted": false,
+        "moves": 0,
+        "measured_mm": [
+          null
+        ],
+        "peak_mm": 8.889477603726839,
+        "read_within_bound": false,
+        "first_image": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "xy-minus-plus",
+        "offset": [
+          -6,
+          6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          5.561174414172503,
+          0.2697565824954782
+        ],
+        "peak_mm": 3.9865725325953836,
+        "read_within_bound": false,
+        "first_image": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "bc",
+        "case": "xy-plus-minus",
+        "offset": [
+          6,
+          -6
+        ],
+        "outcome": "arm_fixture_contact",
+        "accepted": false,
+        "moves": 1,
+        "measured_mm": [
+          8.879644856381915
+        ],
+        "peak_mm": 4.696484517368925,
+        "read_within_bound": false,
+        "first_image": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 0,
+        "measured_mm": [
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 0.12085317915451704,
+        "read_within_bound": true,
+        "first_image": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "x-minus",
+        "offset": [
+          -7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          7.018856854385627,
+          0.38149341750452187
+        ],
+        "peak_mm": 0.24572986125671187,
+        "read_within_bound": true,
+        "first_image": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "x-plus",
+        "offset": [
+          7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          1.9074670875226096,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 5.962764476786348,
+        "read_within_bound": false,
+        "first_image": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "y-minus",
+        "offset": [
+          0,
+          -7
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          2.575827168286094,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 5.2401400551101815,
+        "read_within_bound": false,
+        "first_image": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "y-plus",
+        "offset": [
+          0,
+          7
+        ],
+        "outcome": "held:Incomplete or unexpected plate outline",
+        "accepted": false,
+        "moves": 0,
+        "measured_mm": [
+          null
+        ],
+        "peak_mm": 8.889477603726839,
+        "read_within_bound": false,
+        "first_image": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "xy-minus-plus",
+        "offset": [
+          -6,
+          6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          5.561174414172503,
+          0.2697565824954782
+        ],
+        "peak_mm": 3.9865725325953836,
+        "read_within_bound": false,
+        "first_image": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "dagger",
+        "case": "xy-plus-minus",
+        "offset": [
+          6,
+          -6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          8.879644856381915,
+          0.630636885385326
+        ],
+        "peak_mm": 4.696484517368925,
+        "read_within_bound": false,
+        "first_image": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 0,
+        "measured_mm": [
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 0.12085317915451704,
+        "read_within_bound": true,
+        "first_image": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "x-minus",
+        "offset": [
+          -7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          7.018856854385627,
+          0.2697565824954782
+        ],
+        "peak_mm": 0.32228794201364525,
+        "read_within_bound": true,
+        "first_image": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "x-plus",
+        "offset": [
+          7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          1.9074670875226096,
+          0.0
+        ],
+        "peak_mm": 5.962764476786348,
+        "read_within_bound": false,
+        "first_image": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "y-minus",
+        "offset": [
+          0,
+          -7
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          2.575827168286094,
+          0.2697565824954782
+        ],
+        "peak_mm": 5.2401400551101815,
+        "read_within_bound": false,
+        "first_image": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "y-plus",
+        "offset": [
+          0,
+          7
+        ],
+        "outcome": "held:Incomplete or unexpected plate outline",
+        "accepted": false,
+        "moves": 0,
+        "measured_mm": [
+          null
+        ],
+        "peak_mm": 8.889477603726839,
+        "read_within_bound": false,
+        "first_image": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "xy-minus-plus",
+        "offset": [
+          -6,
+          6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          5.561174414172503,
+          0.38149341750452187
+        ],
+        "peak_mm": 3.9865725325953836,
+        "read_within_bound": false,
+        "first_image": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "offline",
+        "case": "xy-plus-minus",
+        "offset": [
+          6,
+          -6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          8.879644856381915,
+          0.6031940558379191
+        ],
+        "peak_mm": 4.696484517368925,
+        "read_within_bound": false,
+        "first_image": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 0,
+        "measured_mm": [
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 0.12085317915451704,
+        "read_within_bound": true,
+        "first_image": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "x-minus",
+        "offset": [
+          -7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          7.018856854385627,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 0.32182865267082,
+        "read_within_bound": true,
+        "first_image": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "x-plus",
+        "offset": [
+          7,
+          0
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          1.9074670875226096,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 5.962764476786348,
+        "read_within_bound": false,
+        "first_image": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "y-minus",
+        "offset": [
+          0,
+          -7
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          2.575827168286094,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 5.2401400551101815,
+        "read_within_bound": false,
+        "first_image": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "y-plus",
+        "offset": [
+          0,
+          7
+        ],
+        "outcome": "held:Incomplete or unexpected plate outline",
+        "accepted": false,
+        "moves": 0,
+        "measured_mm": [
+          null
+        ],
+        "peak_mm": 8.889477603726839,
+        "read_within_bound": false,
+        "first_image": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "xy-minus-plus",
+        "offset": [
+          -6,
+          6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          5.561174414172503,
+          1.6464635162077526e-05
+        ],
+        "peak_mm": 3.9865725325953836,
+        "read_within_bound": false,
+        "first_image": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      },
+      {
+        "arm": "rule",
+        "case": "xy-plus-minus",
+        "offset": [
+          6,
+          -6
+        ],
+        "outcome": "read",
+        "accepted": true,
+        "moves": 1,
+        "measured_mm": [
+          8.879644856381915,
+          0.6031940558379191
+        ],
+        "peak_mm": 4.696484517368925,
+        "read_within_bound": false,
+        "first_image": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+        "initial_state": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "case": "center",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        0,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 0,
+      "peak_plate_tilt_deg": 0.33075487024376304,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 0.09677439717034675,
+      "peak_penetration_surface": "tray_floor",
+      "initially_registered": true,
+      "initial_camera_xy_mm": [
+        0.0,
+        1.6464635162077526e-05
+      ],
+      "initial_camera_fit_mm": 1.6464635162077526e-05,
+      "last_camera_fit_mm": 1.6464635162077526e-05,
+      "initial_physical_fit_mm": 0.06282835939224998,
+      "terminal_physical_fit_mm": 0.08704047924224795,
+      "terminal_tilt_deg": 0.0002532817049662017,
+      "terminal_drawer_mm": 1.2942652421871687e-08,
+      "reloaded_terminal_fit_mm": 0.08704047924224795,
+      "reloaded_terminal_tilt_deg": 0.0002532817049662017,
+      "reloaded_terminal_drawer_mm": 1.2942652421871687e-08,
+      "terminal_floor_support": 1.0000000000369487,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "5892c5b45764a4a676ab7c23283267bc8b7f29dadbf8663e3a7f3cd06603d33e",
+      "first_rgb_sha256": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+      "trace_sha256": "c91b1fb0350a69f30ebdd54936169fdff59359c638ad27d895778ea5d8a31e1b",
+      "native_peak_penetration_mm": 0.12085317915451704,
+      "native_peak_surface": "tray_floor",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 11075,
+      "contact_within_bound": true,
+      "accepted_with_contact_bound": true,
+      "native_peak_surface_label": "tray floor",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 11075,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "tray_floor": {
+            "mm": 0.12085317915451704,
+            "phase": "reader_release",
+            "sim_s": 135.028
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_release": {
+            "tray_floor": 0.12085317915451704
+          },
+          "camera_check": {
+            "tray_floor": 0.06662145545614255
+          },
+          "reader_closing": {
+            "tray_floor": 0.07343402580366108
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.0666657449370416
+          }
+        },
+        "saved_state_peaks_mm": {
+          "tray_floor": 0.09677439717034675
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "center",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        0,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 0,
+      "peak_plate_tilt_deg": 0.33075487024376304,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 0.09677439717034675,
+      "peak_penetration_surface": "tray_floor",
+      "initially_registered": true,
+      "initial_camera_xy_mm": [
+        0.0,
+        1.6464635162077526e-05
+      ],
+      "initial_camera_fit_mm": 1.6464635162077526e-05,
+      "last_camera_fit_mm": 1.6464635162077526e-05,
+      "initial_physical_fit_mm": 0.06282835939224998,
+      "terminal_physical_fit_mm": 0.08704047924224795,
+      "terminal_tilt_deg": 0.0002532817049662017,
+      "terminal_drawer_mm": 1.2942652421871687e-08,
+      "reloaded_terminal_fit_mm": 0.08704047924224795,
+      "reloaded_terminal_tilt_deg": 0.0002532817049662017,
+      "reloaded_terminal_drawer_mm": 1.2942652421871687e-08,
+      "terminal_floor_support": 1.0000000000369487,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "5892c5b45764a4a676ab7c23283267bc8b7f29dadbf8663e3a7f3cd06603d33e",
+      "first_rgb_sha256": "eabbf3d74361706cb66ffd522c8d55451bca1bb3116b0a3b70d6a6ad9303b545",
+      "trace_sha256": "c91b1fb0350a69f30ebdd54936169fdff59359c638ad27d895778ea5d8a31e1b",
+      "native_peak_penetration_mm": 0.12085317915451704,
+      "native_peak_surface": "tray_floor",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 11075,
+      "contact_within_bound": true,
+      "accepted_with_contact_bound": true,
+      "native_peak_surface_label": "tray floor",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 11075,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "tray_floor": {
+            "mm": 0.12085317915451704,
+            "phase": "reader_release",
+            "sim_s": 135.028
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_release": {
+            "tray_floor": 0.12085317915451704
+          },
+          "camera_check": {
+            "tray_floor": 0.06662145545614255
+          },
+          "reader_closing": {
+            "tray_floor": 0.07343402580366108
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.0666657449370416
+          }
+        },
+        "saved_state_peaks_mm": {
+          "tray_floor": 0.09677439717034675
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "x-minus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        -7,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 3.714032199127501,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 0.14254260827196752,
+      "peak_penetration_surface": "tray_floor",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        -7.013671144882433,
+        -0.2697565824954782
+      ],
+      "initial_camera_fit_mm": 7.018856854385627,
+      "last_camera_fit_mm": 0.8530452145088191,
+      "initial_physical_fit_mm": 6.9978682563356145,
+      "terminal_physical_fit_mm": 0.8044610760395192,
+      "terminal_tilt_deg": 0.0003432085104283528,
+      "terminal_drawer_mm": 1.5889516918657456e-13,
+      "reloaded_terminal_fit_mm": 0.8044610760395192,
+      "reloaded_terminal_tilt_deg": 0.0003432085104283528,
+      "reloaded_terminal_drawer_mm": 1.5889516918657456e-13,
+      "terminal_floor_support": 0.9999999999981297,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "408fa9749ba3cc2ca6c0ab6efe3a78abc6e40be35da783192de7cc3878639052",
+      "first_rgb_sha256": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+      "trace_sha256": "c00adb5b1adb3b84332b4d60deaa2a072bb50fea4eca557fcaf7d8407215367c",
+      "native_peak_penetration_mm": 0.24580430326858588,
+      "native_peak_surface": "tray_floor",
+      "native_peak_phase": "correction_release",
+      "native_contact_samples": 23250,
+      "contact_within_bound": true,
+      "accepted_with_contact_bound": true,
+      "native_peak_surface_label": "tray floor",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "tray_floor": {
+            "mm": 0.24580430326858588,
+            "phase": "correction_release",
+            "sim_s": 159.372
+          },
+          "near_end_stop": {
+            "mm": 0.12085889296361056,
+            "phase": "reader_release",
+            "sim_s": 135.028
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_release": {
+            "tray_floor": 0.18413085684428823,
+            "near_end_stop": 0.12085889296361056
+          },
+          "camera_check": {
+            "tray_floor": 0.06699665009533962,
+            "near_end_stop": 0.06721768944303007
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.06648816467432836,
+            "near_end_stop": 0.06721768848545104
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.0863199406093976,
+            "near_end_stop": 0.08275788413407342
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.07841286001457239,
+            "near_end_stop": 0.08229317138207348
+          },
+          "correction_release": {
+            "tray_floor": 0.24580430326858588
+          },
+          "reader_closing": {
+            "tray_floor": 0.07314428967173198
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.0667222110803689
+          }
+        },
+        "saved_state_peaks_mm": {
+          "tray_floor": 0.14254260827196752,
+          "near_end_stop": 0.09706146753771927
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "x-minus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        -7,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 3.714032199127501,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 0.14231378844473408,
+      "peak_penetration_surface": "tray_floor",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        -7.013671144882433,
+        -0.2697565824954782
+      ],
+      "initial_camera_fit_mm": 7.018856854385627,
+      "last_camera_fit_mm": 0.38149341750452187,
+      "initial_physical_fit_mm": 6.9978682563356145,
+      "terminal_physical_fit_mm": 0.2400674206261365,
+      "terminal_tilt_deg": 0.00014702517646497648,
+      "terminal_drawer_mm": 1.3013578533719139e-08,
+      "reloaded_terminal_fit_mm": 0.2400674206261365,
+      "reloaded_terminal_tilt_deg": 0.00014702517646497648,
+      "reloaded_terminal_drawer_mm": 1.3013578533719139e-08,
+      "terminal_floor_support": 1.0000000000008673,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "408fa9749ba3cc2ca6c0ab6efe3a78abc6e40be35da783192de7cc3878639052",
+      "first_rgb_sha256": "ef70229aa599057c73ff091d2f1fd2baf56a467fd6e55d244e51c43b51ac5e67",
+      "trace_sha256": "70ba17688c74f7221e036b907fe1e16ed8b6c49d5bb26fc493b0642b95ea8246",
+      "native_peak_penetration_mm": 0.24572986125671187,
+      "native_peak_surface": "tray_floor",
+      "native_peak_phase": "correction_release",
+      "native_contact_samples": 23250,
+      "contact_within_bound": true,
+      "accepted_with_contact_bound": true,
+      "native_peak_surface_label": "tray floor",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "tray_floor": {
+            "mm": 0.24572986125671187,
+            "phase": "correction_release",
+            "sim_s": 159.372
+          },
+          "near_end_stop": {
+            "mm": 0.12085889296361056,
+            "phase": "reader_release",
+            "sim_s": 135.028
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_release": {
+            "tray_floor": 0.18413085684428823,
+            "near_end_stop": 0.12085889296361056
+          },
+          "camera_check": {
+            "tray_floor": 0.06668829451641459,
+            "near_end_stop": 0.06721768944303007
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.06648816467432836,
+            "near_end_stop": 0.06721768848545104
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.0863199406093976,
+            "near_end_stop": 0.08275788413407342
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.07841286001457239,
+            "near_end_stop": 0.08229317138207348
+          },
+          "correction_release": {
+            "tray_floor": 0.24572986125671187
+          },
+          "reader_closing": {
+            "tray_floor": 0.07336673995622972
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06659898619659763
+          }
+        },
+        "saved_state_peaks_mm": {
+          "tray_floor": 0.14231378844473408,
+          "near_end_stop": 0.09706146753771927
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "x-plus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        7,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 3.202151123396236,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 5.618183629529986,
+      "peak_penetration_surface": "geom_3426",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        1.8882960774683473,
+        -0.2697565824954782
+      ],
+      "initial_camera_fit_mm": 1.9074670875226096,
+      "last_camera_fit_mm": 0.2697565824954782,
+      "initial_physical_fit_mm": 2.140963028682302,
+      "terminal_physical_fit_mm": 0.17483092363168257,
+      "terminal_tilt_deg": 0.00029805750348286424,
+      "terminal_drawer_mm": 1.9289220840227794e-08,
+      "reloaded_terminal_fit_mm": 0.17483092363168257,
+      "reloaded_terminal_tilt_deg": 0.00029805750348286424,
+      "reloaded_terminal_drawer_mm": 1.9289220840227794e-08,
+      "terminal_floor_support": 1.0000000000378522,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "af4eb106b74bf27f566ef9d0030090e47b50e667591b3c117a5987a3c1f3c099",
+      "first_rgb_sha256": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+      "trace_sha256": "de098176fa99fb4fffb24ccea898a5783caf68f8d0e8fb06c9195e124c1f2ca2",
+      "native_peak_penetration_mm": 5.962764476786348,
+      "native_peak_surface": "geom_3426",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3428": {
+            "mm": 4.999437711299599,
+            "phase": "reader_lower",
+            "sim_s": 133.266
+          },
+          "geom_3426": {
+            "mm": 5.962764476786348,
+            "phase": "reader_lower",
+            "sim_s": 133.414
+          },
+          "tray_floor": {
+            "mm": 1.7732529433783533,
+            "phase": "reader_release",
+            "sim_s": 134.618
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3428": 4.999437711299599,
+            "geom_3426": 5.962764476786348,
+            "tray_floor": 1.222649898196401
+          },
+          "reader_release": {
+            "tray_floor": 1.7732529433783533,
+            "geom_3426": 2.432270019806984,
+            "geom_3428": 0.3251221133156565
+          },
+          "camera_check": {
+            "tray_floor": 0.10557621397375778,
+            "geom_3426": 0.08694885427596921,
+            "geom_3428": 0.10090895427867101
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.1053995338813512,
+            "geom_3426": 0.0954101250909084,
+            "geom_3428": 0.10369636127675087
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.11320356785940386,
+            "geom_3426": 0.19147131239224804,
+            "geom_3428": 0.13159502909410972
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.06799038474059621,
+            "geom_3426": 0.19397469959330954,
+            "geom_3428": 0.13217802435739806
+          },
+          "correction_release": {
+            "tray_floor": 0.1941542444229955
+          },
+          "reader_closing": {
+            "tray_floor": 0.07346244061211574
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06669386037534863
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3426": 5.618183629529986,
+          "geom_3428": 4.903409532634276,
+          "tray_floor": 1.7637997186764394
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "x-plus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        7,
+        0
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 3.202151123396236,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 5.618183629529986,
+      "peak_penetration_surface": "geom_3426",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        1.8882960774683473,
+        -0.2697565824954782
+      ],
+      "initial_camera_fit_mm": 1.9074670875226096,
+      "last_camera_fit_mm": 1.6464635162077526e-05,
+      "initial_physical_fit_mm": 2.140963028682302,
+      "terminal_physical_fit_mm": 0.09279279642230535,
+      "terminal_tilt_deg": 0.00026716022136911814,
+      "terminal_drawer_mm": 2.018939257621797e-08,
+      "reloaded_terminal_fit_mm": 0.09279279642230535,
+      "reloaded_terminal_tilt_deg": 0.00026716022136911814,
+      "reloaded_terminal_drawer_mm": 2.018939257621797e-08,
+      "terminal_floor_support": 1.00000000002223,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "af4eb106b74bf27f566ef9d0030090e47b50e667591b3c117a5987a3c1f3c099",
+      "first_rgb_sha256": "2b66a092b911b75b5a3b1fcc97c3c98e43c0736bbd6d4bc43151a5d8a456f9fd",
+      "trace_sha256": "e503e9f99bd4ac83640a307d65e6ce9be08a2780c32140dd5608c26fe72fa966",
+      "native_peak_penetration_mm": 5.962764476786348,
+      "native_peak_surface": "geom_3426",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3428": {
+            "mm": 4.999437711299599,
+            "phase": "reader_lower",
+            "sim_s": 133.266
+          },
+          "geom_3426": {
+            "mm": 5.962764476786348,
+            "phase": "reader_lower",
+            "sim_s": 133.414
+          },
+          "tray_floor": {
+            "mm": 1.7732529433783533,
+            "phase": "reader_release",
+            "sim_s": 134.618
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3428": 4.999437711299599,
+            "geom_3426": 5.962764476786348,
+            "tray_floor": 1.222649898196401
+          },
+          "reader_release": {
+            "tray_floor": 1.7732529433783533,
+            "geom_3426": 2.432270019806984,
+            "geom_3428": 0.3251221133156565
+          },
+          "camera_check": {
+            "tray_floor": 0.10557621397375778,
+            "geom_3426": 0.08694885427596921,
+            "geom_3428": 0.10090895427867101
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.1053995338813512,
+            "geom_3426": 0.0954101250909084,
+            "geom_3428": 0.10369636127675087
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.11320356785940386,
+            "geom_3426": 0.19147131239224804,
+            "geom_3428": 0.13159502909410972
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.06799038474059621,
+            "geom_3426": 0.19397469959330954,
+            "geom_3428": 0.13217802435739806
+          },
+          "correction_release": {
+            "tray_floor": 0.1950529708815119
+          },
+          "reader_closing": {
+            "tray_floor": 0.07344290211882322
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06667446085041816
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3426": 5.618183629529986,
+          "geom_3428": 4.903409532634276,
+          "tray_floor": 1.7637997186764394
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "y-minus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        0,
+        -7
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 2.9050888435904696,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 5.138229037852298,
+      "peak_penetration_surface": "geom_3427",
+      "initially_registered": true,
+      "initial_camera_xy_mm": [
+        0.2977958561764962,
+        -2.5585549102813614
+      ],
+      "initial_camera_fit_mm": 2.575827168286094,
+      "last_camera_fit_mm": 0.2697565824954782,
+      "initial_physical_fit_mm": 2.5797329237242375,
+      "terminal_physical_fit_mm": 0.09928520287925671,
+      "terminal_tilt_deg": 0.00023862018816681038,
+      "terminal_drawer_mm": 1.910905133868543e-08,
+      "reloaded_terminal_fit_mm": 0.09928520287925671,
+      "reloaded_terminal_tilt_deg": 0.00023862018816681038,
+      "reloaded_terminal_drawer_mm": 1.910905133868543e-08,
+      "terminal_floor_support": 1.0000000000002927,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "1248bb40de73b4ec3dd78958a297105969827062f50a7a401d1a36c0b6d27318",
+      "first_rgb_sha256": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+      "trace_sha256": "81e9e74338f2cb356e1d0971528b4f2a41aa8593c7ea92bfeeefda4d29f37ee4",
+      "native_peak_penetration_mm": 5.2401400551101815,
+      "native_peak_surface": "geom_3427",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3427": {
+            "mm": 5.2401400551101815,
+            "phase": "reader_release",
+            "sim_s": 133.988
+          },
+          "tray_floor": {
+            "mm": 3.7173735033227793,
+            "phase": "reader_release",
+            "sim_s": 135.006
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3427": 4.564317427303101
+          },
+          "reader_release": {
+            "geom_3427": 5.2401400551101815,
+            "tray_floor": 3.7173735033227793
+          },
+          "camera_check": {
+            "tray_floor": 0.07118742704121377
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.07118742704121556
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.09203664948184459
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.08777420529084548
+          },
+          "correction_release": {
+            "tray_floor": 0.18892782238538694
+          },
+          "reader_closing": {
+            "tray_floor": 0.07342483297468984
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06665651787184712
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3427": 5.138229037852298,
+          "tray_floor": 3.714366703959423
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "y-minus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        0,
+        -7
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 2.9050888435904696,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 5.138229037852298,
+      "peak_penetration_surface": "geom_3427",
+      "initially_registered": true,
+      "initial_camera_xy_mm": [
+        0.2977958561764962,
+        -2.5585549102813614
+      ],
+      "initial_camera_fit_mm": 2.575827168286094,
+      "last_camera_fit_mm": 1.6464635162077526e-05,
+      "initial_physical_fit_mm": 2.5797329237242375,
+      "terminal_physical_fit_mm": 0.08961460204048731,
+      "terminal_tilt_deg": 0.00026070170865497477,
+      "terminal_drawer_mm": 1.9701441939857462e-08,
+      "reloaded_terminal_fit_mm": 0.08961460204048731,
+      "reloaded_terminal_tilt_deg": 0.00026070170865497477,
+      "reloaded_terminal_drawer_mm": 1.9701441939857462e-08,
+      "terminal_floor_support": 1.000000000021168,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "1248bb40de73b4ec3dd78958a297105969827062f50a7a401d1a36c0b6d27318",
+      "first_rgb_sha256": "632d75d9fa2e372641011e7175431575ea2dd3c0f97907a0cc53ad31eec607e9",
+      "trace_sha256": "ca4b298331dac2b59d2e94fc4df7e7008bc0c484f126ac0b0dd530412797d420",
+      "native_peak_penetration_mm": 5.2401400551101815,
+      "native_peak_surface": "geom_3427",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3427": {
+            "mm": 5.2401400551101815,
+            "phase": "reader_release",
+            "sim_s": 133.988
+          },
+          "tray_floor": {
+            "mm": 3.7173735033227793,
+            "phase": "reader_release",
+            "sim_s": 135.006
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3427": 4.564317427303101
+          },
+          "reader_release": {
+            "geom_3427": 5.2401400551101815,
+            "tray_floor": 3.7173735033227793
+          },
+          "camera_check": {
+            "tray_floor": 0.07118742704121377
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.07118742704121556
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.09203664948184459
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.08777420529084548
+          },
+          "correction_release": {
+            "tray_floor": 0.18876096974633705
+          },
+          "reader_closing": {
+            "tray_floor": 0.07343882497934215
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06667040349717339
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3427": 5.138229037852298,
+          "tray_floor": 3.714366703959423
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "y-plus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        0,
+        7
+      ],
+      "accepted": false,
+      "outcome": "policy_hold",
+      "camera_hold_reason": "Incomplete or unexpected plate outline",
+      "final_state": "presented",
+      "corrections": 0,
+      "peak_plate_tilt_deg": 102.20867793650517,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 8.889477603726839,
+      "peak_penetration_surface": "geom_3429",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        null,
+        null
+      ],
+      "initial_camera_fit_mm": null,
+      "last_camera_fit_mm": null,
+      "initial_physical_fit_mm": 148.90690530557058,
+      "terminal_physical_fit_mm": 148.90690530557058,
+      "terminal_tilt_deg": 87.88712433678185,
+      "terminal_drawer_mm": 171.7281974579538,
+      "reloaded_terminal_fit_mm": 148.90690530557058,
+      "reloaded_terminal_tilt_deg": 87.88712433678185,
+      "reloaded_terminal_drawer_mm": 171.7281974579538,
+      "terminal_floor_support": 0.0,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "4b0eadc2b754b0c3b755dc6f3835fe7816138e16e55127f3abfedbeb0ccf2bd8",
+      "first_rgb_sha256": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+      "trace_sha256": "a5e859c48dae1cbdb77ecffb29952a99b9c59644fe6b172efd4e26183848a8fd",
+      "native_peak_penetration_mm": 8.889477603726839,
+      "native_peak_surface": "geom_3429",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 7475,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 7475,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3429": {
+            "mm": 8.889477603726839,
+            "phase": "reader_release",
+            "sim_s": 138.15
+          },
+          "tray_floor": {
+            "mm": 1.814637397426031,
+            "phase": "reader_release",
+            "sim_s": 135.0
+          },
+          "geom_3428": {
+            "mm": 1.172455432178965,
+            "phase": "reader_release",
+            "sim_s": 138.344
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3429": 5.013838646213053,
+            "tray_floor": 1.2592694990255175
+          },
+          "reader_release": {
+            "tray_floor": 1.814637397426031,
+            "geom_3429": 8.889477603726839,
+            "geom_3428": 1.172455432178965
+          },
+          "camera_check": {
+            "geom_3429": 1.489868517075204
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3429": 8.889477603726839,
+          "tray_floor": 1.814637397426031,
+          "geom_3428": 1.1527493608766985
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "y-plus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        0,
+        7
+      ],
+      "accepted": false,
+      "outcome": "policy_hold",
+      "camera_hold_reason": "Incomplete or unexpected plate outline",
+      "final_state": "presented",
+      "corrections": 0,
+      "peak_plate_tilt_deg": 102.20867793650517,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 8.889477603726839,
+      "peak_penetration_surface": "geom_3429",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        null,
+        null
+      ],
+      "initial_camera_fit_mm": null,
+      "last_camera_fit_mm": null,
+      "initial_physical_fit_mm": 148.90690530557058,
+      "terminal_physical_fit_mm": 148.90690530557058,
+      "terminal_tilt_deg": 87.88712433678185,
+      "terminal_drawer_mm": 171.7281974579538,
+      "reloaded_terminal_fit_mm": 148.90690530557058,
+      "reloaded_terminal_tilt_deg": 87.88712433678185,
+      "reloaded_terminal_drawer_mm": 171.7281974579538,
+      "terminal_floor_support": 0.0,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "4b0eadc2b754b0c3b755dc6f3835fe7816138e16e55127f3abfedbeb0ccf2bd8",
+      "first_rgb_sha256": "b5c639505e207aa8def7e56d97a9f20183a57c647e19fafcc47109aaade29304",
+      "trace_sha256": "a5e859c48dae1cbdb77ecffb29952a99b9c59644fe6b172efd4e26183848a8fd",
+      "native_peak_penetration_mm": 8.889477603726839,
+      "native_peak_surface": "geom_3429",
+      "native_peak_phase": "reader_release",
+      "native_contact_samples": 7475,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 7475,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3429": {
+            "mm": 8.889477603726839,
+            "phase": "reader_release",
+            "sim_s": 138.15
+          },
+          "tray_floor": {
+            "mm": 1.814637397426031,
+            "phase": "reader_release",
+            "sim_s": 135.0
+          },
+          "geom_3428": {
+            "mm": 1.172455432178965,
+            "phase": "reader_release",
+            "sim_s": 138.344
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3429": 5.013838646213053,
+            "tray_floor": 1.2592694990255175
+          },
+          "reader_release": {
+            "tray_floor": 1.814637397426031,
+            "geom_3429": 8.889477603726839,
+            "geom_3428": 1.172455432178965
+          },
+          "camera_check": {
+            "geom_3429": 1.489868517075204
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3429": 8.889477603726839,
+          "tray_floor": 1.814637397426031,
+          "geom_3428": 1.1527493608766985
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "xy-minus-plus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        -6,
+        6
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 15.899233458112379,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 3.9692152835173067,
+      "peak_penetration_surface": "geom_3429",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        -5.125375067414085,
+        2.1580526599638254
+      ],
+      "initial_camera_fit_mm": 5.561174414172503,
+      "last_camera_fit_mm": 0.2697565824954782,
+      "initial_physical_fit_mm": 5.376940121770342,
+      "terminal_physical_fit_mm": 0.32777549179504367,
+      "terminal_tilt_deg": 0.00043337234070219005,
+      "terminal_drawer_mm": -3.0791355894951222e-09,
+      "reloaded_terminal_fit_mm": 0.32777549179504367,
+      "reloaded_terminal_tilt_deg": 0.00043337234070219005,
+      "reloaded_terminal_drawer_mm": -3.0791355894951222e-09,
+      "terminal_floor_support": 0.9999999999966468,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "2ce7c2d9361b60c0cfe43377cc769b1c4d8f10f6972f2beabd732a63f8518739",
+      "first_rgb_sha256": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+      "trace_sha256": "a66c5996a168b152fa82b85f86804fbb701979ac27076ab88f1210862f8a8619",
+      "native_peak_penetration_mm": 3.9865725325953836,
+      "native_peak_surface": "geom_3429",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3429": {
+            "mm": 3.9865725325953836,
+            "phase": "reader_lower",
+            "sim_s": 132.862
+          },
+          "near_end_stop": {
+            "mm": 1.8541832467726438,
+            "phase": "reader_release",
+            "sim_s": 136.802
+          },
+          "tray_floor": {
+            "mm": 2.738797634322613,
+            "phase": "reader_release",
+            "sim_s": 136.83
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3429": 3.9865725325953836,
+            "near_end_stop": 1.8531735098066358,
+            "tray_floor": 0.37603032567063194
+          },
+          "reader_release": {
+            "tray_floor": 2.738797634322613,
+            "near_end_stop": 1.8541832467726438,
+            "geom_3429": 0.27922230678411447
+          },
+          "camera_check": {
+            "tray_floor": 0.07552082550019479,
+            "near_end_stop": 0.0681497527977322
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.07552082426450343,
+            "near_end_stop": 0.06814974919982504
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.15748230168027014,
+            "near_end_stop": 0.0850628831375608
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.1584494367187878,
+            "near_end_stop": 0.08353890991695852,
+            "geom_3429": 0.017978012540566603
+          },
+          "correction_release": {
+            "tray_floor": 0.17081976093483123
+          },
+          "reader_closing": {
+            "tray_floor": 0.0735477955123193
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.0667788612682309
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3429": 3.9692152835173067,
+          "near_end_stop": 1.8405105162332076,
+          "tray_floor": 1.9202205794464613
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "xy-minus-plus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        -6,
+        6
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 15.899233458112379,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 3.9692152835173067,
+      "peak_penetration_surface": "geom_3429",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        -5.125375067414085,
+        2.1580526599638254
+      ],
+      "initial_camera_fit_mm": 5.561174414172503,
+      "last_camera_fit_mm": 0.2697565824954782,
+      "initial_physical_fit_mm": 5.376940121770342,
+      "terminal_physical_fit_mm": 0.09420377877336979,
+      "terminal_tilt_deg": 0.00020552018215809,
+      "terminal_drawer_mm": 1.6459846185857197e-08,
+      "reloaded_terminal_fit_mm": 0.09420377877336979,
+      "reloaded_terminal_tilt_deg": 0.00020552018215809,
+      "reloaded_terminal_drawer_mm": 1.6459846185857197e-08,
+      "terminal_floor_support": 1.0000000000002331,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "2ce7c2d9361b60c0cfe43377cc769b1c4d8f10f6972f2beabd732a63f8518739",
+      "first_rgb_sha256": "381e97588aeb817172d6eded466c48bc47bd7a7742dfceddbc653e4ce0686d59",
+      "trace_sha256": "994c4a97cacaa5fc25ca3ec962f163eae508e6be5734da2d35426c07a6f5b548",
+      "native_peak_penetration_mm": 3.9865725325953836,
+      "native_peak_surface": "geom_3429",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3429": {
+            "mm": 3.9865725325953836,
+            "phase": "reader_lower",
+            "sim_s": 132.862
+          },
+          "near_end_stop": {
+            "mm": 1.8541832467726438,
+            "phase": "reader_release",
+            "sim_s": 136.802
+          },
+          "tray_floor": {
+            "mm": 2.738797634322613,
+            "phase": "reader_release",
+            "sim_s": 136.83
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3429": 3.9865725325953836,
+            "near_end_stop": 1.8531735098066358,
+            "tray_floor": 0.37603032567063194
+          },
+          "reader_release": {
+            "tray_floor": 2.738797634322613,
+            "near_end_stop": 1.8541832467726438,
+            "geom_3429": 0.27922230678411447
+          },
+          "camera_check": {
+            "tray_floor": 0.07552082550019479,
+            "near_end_stop": 0.0681497527977322
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.07552082426450343,
+            "near_end_stop": 0.06814974919982504
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.15748230168027014,
+            "near_end_stop": 0.0850628831375608
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.1584494367187878,
+            "near_end_stop": 0.08353890991695852,
+            "geom_3429": 0.017978012540566603
+          },
+          "correction_release": {
+            "tray_floor": 0.1709448908338225
+          },
+          "reader_closing": {
+            "tray_floor": 0.07340360423347307
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06663573136341129
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3429": 3.9692152835173067,
+          "near_end_stop": 1.8405105162332076,
+          "tray_floor": 1.9202205794464613
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "xy-plus-minus",
+      "policy": "bc",
+      "commanded_xy_mm": [
+        6,
+        -6
+      ],
+      "accepted": false,
+      "outcome": "arm_fixture_contact",
+      "camera_hold_reason": null,
+      "final_state": "presented",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 19.62013667937886,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 4.643454651073625,
+      "peak_penetration_surface": "geom_3427",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        5.32988230076225,
+        -7.102143861925856
+      ],
+      "initial_camera_fit_mm": 8.879644856381915,
+      "last_camera_fit_mm": 8.879644856381915,
+      "initial_physical_fit_mm": 8.796280214054713,
+      "terminal_physical_fit_mm": 6.18345558406458,
+      "terminal_tilt_deg": 1.15057644004237,
+      "terminal_drawer_mm": 175.23957983356235,
+      "reloaded_terminal_fit_mm": 6.18345558406458,
+      "reloaded_terminal_tilt_deg": 1.15057644004237,
+      "reloaded_terminal_drawer_mm": 175.23957983356235,
+      "terminal_floor_support": 0.0,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "edd08e83715c30bb0d01d6974109e0c5c798ba21ac23ba9d7c92285e1f612f7c",
+      "first_rgb_sha256": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+      "trace_sha256": "7f0172a2f9036c4f3e91366450973b074ec2f7682dcc284e9c33dcac645a1bbe",
+      "native_peak_penetration_mm": 4.696484517368925,
+      "native_peak_surface": "geom_3427",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 15225,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 15225,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3428": {
+            "mm": 3.980071717275848,
+            "phase": "reader_lower",
+            "sim_s": 133.056
+          },
+          "geom_3426": {
+            "mm": 4.4924704699884535,
+            "phase": "reader_release",
+            "sim_s": 134.892
+          },
+          "geom_3427": {
+            "mm": 4.696484517368925,
+            "phase": "reader_lower",
+            "sim_s": 133.274
+          },
+          "tray_floor": {
+            "mm": 1.3872390616739645,
+            "phase": "reader_release",
+            "sim_s": 134.94
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3428": 3.980071717275848,
+            "geom_3426": 4.384055133929298,
+            "geom_3427": 4.696484517368925,
+            "tray_floor": 0.3171914356612686
+          },
+          "reader_release": {
+            "tray_floor": 1.3872390616739645,
+            "geom_3426": 4.4924704699884535,
+            "geom_3427": 4.012721599905286,
+            "geom_3428": 2.241994725767052
+          },
+          "camera_check": {
+            "tray_floor": 0.495114617578393,
+            "geom_3426": 4.0511924552602165,
+            "geom_3427": 3.65811594369083,
+            "geom_3428": 2.2327531377353735
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.4948416040583102,
+            "geom_3426": 4.045517796499965,
+            "geom_3427": 3.65740023966445,
+            "geom_3428": 2.2447569987388394
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.3185292302597553,
+            "geom_3426": 4.239604721175577,
+            "geom_3427": 3.665045405828311,
+            "geom_3428": 2.4597943723548674
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.017365750576785785,
+            "geom_3426": 1.471089949513545,
+            "geom_3427": 0.5479144934431774,
+            "geom_3428": 0.04422878367278064
+          },
+          "correction_lower": {
+            "geom_3428": 0.17314464435602406,
+            "geom_3426": 0.2074617458301707,
+            "geom_3427": 0.2402030406974982
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3426": 4.48979243108992,
+          "geom_3427": 4.643454651073625,
+          "geom_3428": 3.9554601072018065,
+          "tray_floor": 1.3848238578999184
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    },
+    {
+      "case": "xy-plus-minus",
+      "policy": "dagger",
+      "commanded_xy_mm": [
+        6,
+        -6
+      ],
+      "accepted": true,
+      "outcome": "reader_read_complete",
+      "camera_hold_reason": null,
+      "final_state": "complete",
+      "corrections": 1,
+      "peak_plate_tilt_deg": 19.62013667937886,
+      "max_plate_reader_penetration_at_saved_20hz_poses_mm": 4.643454651073625,
+      "peak_penetration_surface": "geom_3427",
+      "initially_registered": false,
+      "initial_camera_xy_mm": [
+        5.32988230076225,
+        -7.102143861925856
+      ],
+      "initial_camera_fit_mm": 8.879644856381915,
+      "last_camera_fit_mm": 0.630636885385326,
+      "initial_physical_fit_mm": 8.796280214054713,
+      "terminal_physical_fit_mm": 0.49316238770179116,
+      "terminal_tilt_deg": 0.0006533176134939215,
+      "terminal_drawer_mm": -8.887503392584186e-12,
+      "reloaded_terminal_fit_mm": 0.49316238770179116,
+      "reloaded_terminal_tilt_deg": 0.0006533176134939215,
+      "reloaded_terminal_drawer_mm": -8.887503392584186e-12,
+      "terminal_floor_support": 0.9999999999940349,
+      "initial_state_sha256": "5ebe5a56095617daeea8547a5a4da9fbe5cc6d0c3631e8ec3c86d5379bb87650",
+      "through_first_look_qpos_sha256": "edd08e83715c30bb0d01d6974109e0c5c798ba21ac23ba9d7c92285e1f612f7c",
+      "first_rgb_sha256": "2afc40a2f3f9eb1cc874a964f4ca8e2d2d4809db63d47c93e5ddbe1e54666302",
+      "trace_sha256": "044f933ca579ada5b671a84e9a1078f15cff3bbe2ee12b8507212ce430e45fe6",
+      "native_peak_penetration_mm": 4.696484517368925,
+      "native_peak_surface": "geom_3427",
+      "native_peak_phase": "reader_lower",
+      "native_contact_samples": 23250,
+      "contact_within_bound": false,
+      "accepted_with_contact_bound": false,
+      "native_peak_surface_label": "drawer corner locator",
+      "native_replay_max_qpos_error": 0.0,
+      "reader_contacts_500hz": {
+        "sample_hz": 500,
+        "sample_count": 23250,
+        "scope": "Native signed distances for the free plate against the moving drawer and fixed reader collision surfaces from first reader approach through the final frame. Positive values denote penetration. Saved-state maxima recompute contacts on each recorded 20 Hz pose.",
+        "peak_by_surface": {
+          "geom_3428": {
+            "mm": 3.980071717275848,
+            "phase": "reader_lower",
+            "sim_s": 133.056
+          },
+          "geom_3426": {
+            "mm": 4.4924704699884535,
+            "phase": "reader_release",
+            "sim_s": 134.892
+          },
+          "geom_3427": {
+            "mm": 4.696484517368925,
+            "phase": "reader_lower",
+            "sim_s": 133.274
+          },
+          "tray_floor": {
+            "mm": 1.3872390616739645,
+            "phase": "reader_release",
+            "sim_s": 134.94
+          }
+        },
+        "peak_by_phase_mm": {
+          "reader_lower": {
+            "geom_3428": 3.980071717275848,
+            "geom_3426": 4.384055133929298,
+            "geom_3427": 4.696484517368925,
+            "tray_floor": 0.3171914356612686
+          },
+          "reader_release": {
+            "tray_floor": 1.3872390616739645,
+            "geom_3426": 4.4924704699884535,
+            "geom_3427": 4.012721599905286,
+            "geom_3428": 2.241994725767052
+          },
+          "camera_check": {
+            "tray_floor": 0.495114617578393,
+            "geom_3426": 4.0511924552602165,
+            "geom_3427": 3.65811594369083,
+            "geom_3428": 2.2327531377353735
+          },
+          "top_regrasp_approach": {
+            "tray_floor": 0.4948416040583102,
+            "geom_3426": 4.045517796499965,
+            "geom_3427": 3.65740023966445,
+            "geom_3428": 2.2447569987388394
+          },
+          "top_regrasp_grasp": {
+            "tray_floor": 0.3185292302597553,
+            "geom_3426": 4.239604721175577,
+            "geom_3427": 3.665045405828311,
+            "geom_3428": 2.4597943723548674
+          },
+          "top_regrasp_extract": {
+            "tray_floor": 0.017365750576785785,
+            "geom_3426": 1.471089949513545,
+            "geom_3427": 0.5479144934431774,
+            "geom_3428": 0.04422878367278064
+          },
+          "correction_release": {
+            "tray_floor": 0.5943189848053738
+          },
+          "reader_closing": {
+            "tray_floor": 0.07335573173405507
+          },
+          "reader_dry_read": {
+            "tray_floor": 0.06691702575746886
+          }
+        },
+        "saved_state_peaks_mm": {
+          "geom_3426": 4.48979243108992,
+          "geom_3427": 4.643454651073625,
+          "geom_3428": 3.9554601072018065,
+          "tray_floor": 1.3848238578999184
+        }
+      },
+      "replayed_max_qpos_error": 0.0,
+      "opposed_contact_mismatches": 0
+    }
+  ]
+}
