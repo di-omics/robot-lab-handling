@@ -8,12 +8,12 @@ header,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{justif
 h1,h2,h3{font-weight:300}b,strong,th,legend{font-weight:400}button,input,textarea,select{font:inherit}h1,h2{line-height:1.07;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,5.1vw,3.85rem);max-width:24ch;margin:.6em 0 .22em}h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:.15em 0 .45em}p{max-width:75ch;margin:.6rem 0 1rem}
 section{border-top:1px solid var(--line);padding-top:1.6rem;margin-top:1.8rem}video,figure img{width:100%;height:auto;display:block;border-radius:5px}video{background:#181818}
 figure{margin:0}figcaption,.small{font-size:.9rem;color:var(--muted);margin:.35rem 0 .95rem}.photos{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-#post-draft:has(figure){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"lead media" "body media";gap:0 2rem;align-items:start;padding-top:.3rem}#post-draft .post-lead{grid-area:lead}#post-draft .post-body{grid-area:body}#post-draft .post-body p:first-child{margin-top:0}#post-draft figure{grid-area:media;position:sticky;top:1rem;margin-top:.6rem}@media(max-width:760px){#post-draft:has(figure){grid-template-columns:1fr;grid-template-areas:"lead" "media" "body"}#post-draft figure{position:static;margin:0 0 .45rem}}
+
 .pickup-pair:has(figure + figure){display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:1rem;align-items:start}@media(max-width:650px){.pickup-pair:has(figure + figure){grid-template-columns:1fr}}
 #film{border:0;padding:0;margin:1rem 0}
 .scroll,.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line)}thead{background:#eee}caption{text-align:left;font-weight:400}details{margin:.7rem 0}summary{cursor:pointer;color:var(--ink);font-weight:400}[hidden]{display:none!important}a:focus-visible,summary:focus-visible{outline:2px solid #333;outline-offset:3px}
 @media(max-width:580px){.photos{grid-template-columns:1fr}td,th{padding:.45rem}header{gap:.3rem}}</style>
-<main><header><b>Lab in the Loop</b><nav aria-label="Report sections"><a href="#post-draft">Post &amp; clip</a><a href="#scores">Benchmarks</a><a href="#film">Full film</a><a href="#arm-cameras">Arm cameras</a><a href="#handoffs">Instruments</a><a href="#snapshots">252 camera views</a><a href="#operator-check">Operator exercise</a></nav></header>
+<main><header><b>Lab in the Loop</b><nav aria-label="Report sections"><a href="#scores">Benchmarks</a><a href="#film">Full film</a><a href="#arm-cameras">Arm cameras</a><a href="#handoffs">Instruments</a><a href="#snapshots">252 camera views</a><a href="#operator-check">Operator exercise</a></nav></header>
 <p class="small">Worldwide Physical AI Fellowship</p>
 <h1 id="full-write-up">Can today’s vision models close the loop on plate handling with fine-tuning?</h1>
 <p>In MuJoCo (sim), one dry 384-well plate follows a screening workflow through an EL406 dispenser for cell seeding, a LiCONiC incubator, a Hamilton STAR liquid handler for assay preparation, and a PHERAstar plate reader for readout.</p>
@@ -359,23 +359,7 @@ if(valid(prior)){record=prior;order=prior.trials.map(t=>t.trial_id);render();com
 </script>
 </section>
 
-<section id="project-post"><h2>Project post and clip</h2><details><summary>Project post and silent clip</summary>
-<div id="post-draft"><p class="post-lead">Can today’s vision models help a robotic arm close the loop in the lab by catching and correcting a misplaced plate?</p>
-<div class="post-body">
-<p>For the Physical AI Fellowship at <a href="https://www.linkedin.com/company/worldwide-studios/">@Worldwide Studios</a>, I built a screening lab in MuJoCo (sim). Follow one 384-well plate from the EL406 dispenser for cell seeding through the LiCONiC incubator and Hamilton STAR liquid handler to the PHERAstar plate reader.</p>
-<p>At the reader, the camera catches a 12 mm miss. A policy trained with DAgger chooses the shift. One scripted YAM regrasp brings the plate within 0.6 mm of center.</p>
-<p>DAgger and a simple correction rule each got a simulated read on 83% of off-center trials (5 of 6). Only one also stayed within our 0.5 mm limit for overlap between the plate and tray.</p>
-<p>Next I want to fine-tune on real wrist-camera footage and test whether a YAM arm can recover on a physical reader. Dream-1 and Astra’s separate handoff tests are in the full report.</p>
-<p><a href="#full-write-up">Full report with Dream-1 and Astra benchmarks</a></p></div>
-<figure><video id="linkedin-clip" data-video-source="full-lab-film" width="1280" height="720" controls playsinline muted preload="metadata" aria-label="Full silent film of the four-instrument workcell and reader recovery"></video>
-<figcaption>Full silent film · 52 seconds · <a id="save-linkedin-clip" href="#full-lab-film" download="lab-in-the-loop.mp4">Save full film for LinkedIn</a></figcaption></figure>
-<script>(() => {
-  const clip = document.getElementById("linkedin-clip");
-  const full = document.getElementById(clip.dataset.videoSource);
-  clip.poster = full.poster;
-  clip.dataset.mp4 = full.dataset.mp4;
-  document.getElementById("save-linkedin-clip").href = full.dataset.mp4;
-})();</script></div></details></section>
+
 <script>
 (() => {
   const files = new Map();
