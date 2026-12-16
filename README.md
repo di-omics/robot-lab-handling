@@ -31,7 +31,7 @@
 
 | Study | Result | What it does not show |
 | --- | --- | --- |
-| **[Plate placement](https://di-omics.github.io/robot-lab-handling/yam/)**<br>20 matched layouts per model | Astra 6.3 placed 13 of 20 plates and Astra 6.2 placed 6. When the tray floor also had to carry the plate, 13 and 4. Both models lifted every plate. | 1 attempt per model on each layout. Repeatability is open, and the difference is not conclusive (p = 0.065). |
+| **[Plate placement](https://di-omics.github.io/robot-lab-handling/yam/)**<br>20 matched layouts per model | Astra 6.3 placed 13 of 20 plates and Astra 6.2 placed 6. When the tray floor also had to carry the plate, 13 and 4. Both models lifted every plate. | 1 attempt per model on each layout, so repeatability is open. For 13 against 6, an exact paired sign test gives p = 0.065. |
 | **[Handoffs and dexterity](https://di-omics.github.io/robot-lab-handling/yam/#extras)**<br>18 exploratory trials | Neither model passed any of them unaided: instrument handoffs, unscrewing a cap, peeling a seal. | Exploratory. Astra 6.2 got the starting conditions of 9 earlier Astra 6.3 attempts. |
 | **[Plate-reader handoff](https://di-omics.github.io/robot-lab-handling/)**<br>7 starting positions | After training on corrections (DAgger), the arm recovered a simulated read on 5 of 6 off-center starts. A simple rule did just as well. | Only 1 of those 6 starts also met the 0.5 mm limit for overlap with the reader tray. |
 | **[First camera-guided pilot](runs/2026-11-18-camera-comparison/RESULTS.md)**<br>3 layouts | Codex (GPT-6.2 Astra) passed 2 of 3 and Dream-1 passed 0 of 3. Claude Fable 5.2 was stopped before scoring on all 3. | The models use different inputs and controls. |
@@ -49,12 +49,12 @@ Plate placement is task 3 below, `plate_to_tray`. Its scores can be downloaded f
 
 ## Try it
 
-Python 3.12. The pinned versions match the scored runs. Nothing in this block needs an API key or calls a model.
+Python 3.12. The pinned versions are the ones the runs in [`runs/`](runs/README.md) used. Nothing in this block needs an API key or calls a model.
 
 ```sh
 python -m pip install 'dreamlabs==1.0.42' 'mujoco==4.0.1' numpy scipy pillow av pyarrow
 
-# check the scoring
+# check the scoring (about 2 minutes)
 python -m unittest -v tests.test_tasks
 
 # see what the cameras see
